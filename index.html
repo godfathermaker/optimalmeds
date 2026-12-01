@@ -6,7 +6,7 @@
 <meta property="og:title" content="Optimal Meds · 주식회사 옵티멀메즈">
 <meta property="og:description" content="의과대학에서 시작한 디지털 헬스케어 회사">
 <title>Optimal Meds | 주식회사 옵티멀메즈</title>
-<meta name="description" content="주식회사 옵티멀메즈 — 의과대학에서 시작한 디지털 헬스케어 소프트웨어 회사">
+<meta name="description" content="주식회사 옵티멀메즈 — 병원 밖에서 혼자 해야 하는 건강 관리를 돕습니다. 의대생 개발자들이 의료 도메인과 AI를 잇습니다.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
@@ -86,6 +86,13 @@ h2{font-size:clamp(34px,4.6vw,56px);line-height:1.07;letter-spacing:-.025em;font
 .tile h3{font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.15}
 .tile .en{color:var(--sub);font-size:19px;margin:2px 0 14px}
 .tile p{margin:0 0 18px;color:var(--sub)}
+.tile .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dev{position:absolute;right:12px;bottom:10px;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:3px 9px;border-radius:980px;backdrop-filter:blur(6px)}
+.tile .one{color:var(--ink);font-weight:600;font-size:18px;margin:0 0 10px}
+.tile .who{font-size:15px;margin:0 0 12px}
+.tile .who b{color:var(--ink);margin-right:6px}
+.steps{margin:0 0 18px;padding-left:20px;color:var(--sub);font-size:15px}
+.steps li{margin:4px 0}
 .chip{display:inline-block;font-size:14px;font-weight:600;color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);padding:6px 12px;border-radius:980px}
 
 /* 대표 인사말 */
@@ -170,7 +177,7 @@ footer svg{height:22px;width:auto;display:block;color:var(--ink);margin-bottom:1
     .stg>*:nth-child(4n+4){animation-range:entry 24% cover 42%}
     .ceo-ph img{animation:zin linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
     @keyframes zin{from{transform:scale(1.14)}to{transform:scale(1)}}
-    .tile .art svg{animation:par linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    .tile .art img,.tile .art svg{animation:par linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
     @keyframes par{from{transform:translateY(-7%) scale(1.16)}to{transform:translateY(7%) scale(1.16)}}
     .quote{background:linear-gradient(90deg,var(--ink) 0 50%,color-mix(in srgb,var(--ink) 20%,transparent) 50% 100%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fill linear both;animation-timeline:view();animation-range:entry 60% cover 55%}
     @keyframes fill{to{background-position:0 0}}
@@ -205,8 +212,8 @@ footer svg{height:22px;width:auto;display:block;color:var(--ink);margin-bottom:1
 
 <main id="top">
 <div class="hero w">
-  <h1>한 사람에게 꼭 맞는<br>관리를 만듭니다.</h1>
-  <p>의과대학에서 시작한 디지털 헬스케어 회사, 주식회사 옵티멀메즈입니다.</p>
+  <h1>병원 밖에서 혼자 해야 하는<br>건강 관리를 돕습니다.</h1>
+  <p>의대생 개발자들이 의료 도메인과 AI를 잇습니다.</p>
   <div class="cta"><a class="btn" href="#products">제품 보기</a><a class="btn ghost" href="#contact">문의하기 ›</a></div>
   <figure class="stage" id="stage">
     <div class="art" id="art"><svg class="orbit" id="orbit" aria-hidden="true"></svg><svg class="guides" id="guides" aria-hidden="true"></svg>
@@ -217,12 +224,12 @@ footer svg{height:22px;width:auto;display:block;color:var(--ink);margin-bottom:1
 
 <section id="company" class="alt"><div class="w">
   <p class="k">회사 소개</p>
-  <h2 class="rv">진료실 밖의 시간을 돕습니다.</h2>
-  <p class="intro rv">의학 근거에서 출발해, 매일 쓰기 쉬운 앱과 AI로 옮깁니다.</p>
+  <h2 class="rv">의료 도메인과 AI를 잇습니다.</h2>
+  <p class="intro rv">진료실에서 보내는 시간은 짧고, 관리는 대부분 집에서 혼자 합니다. 옵티멀메즈는 의과대학에서 배우는 근거와 AI 기술로 그 시간을 돕는 앱을 만듭니다.</p>
   <div class="vals blk stg">
-    <div><h3>근거에서 출발합니다</h3><p>발표된 임상 연구와 진료 지침을 먼저 읽고, 그 위에서 기능을 설계합니다.</p></div>
-    <div><h3>사람마다 다르게</h3><p>같은 증상도 맞는 방법은 사람마다 다릅니다. 선택과 기록으로 각자에게 맞춥니다.</p></div>
-    <div><h3>매일 쓰이도록</h3><p>좋은 관리는 꾸준할 때 효과가 납니다. 짧고 쉽게, 다시 열고 싶게 만듭니다.</p></div>
+    <div><h3>증상을 다스립니다</h3><p><b>편안</b> · 과민성 장 증후군처럼 매일 오르내리는 증상을 혼자서도 관리하도록 돕습니다.</p></div>
+    <div><h3>변화를 기록합니다</h3><p><b>Hair 3D Reconstruction</b> · 눈으로 보기 어려운 변화를 3D로 재구성해 같은 기준으로 비교합니다.</p></div>
+    <div><h3>습관을 만듭니다</h3><p><b>자기개발 앱</b> · 호흡·스트레칭·독서 같은 작은 습관을 이야기와 함께 꾸준히 이어 가게 합니다.</p></div>
   </div>
   <dl class="spec stg">
     <div><dt>회사명</dt><dd>주식회사 옵티멀메즈 (Optimal Meds Inc.)</dd></div>
@@ -236,28 +243,33 @@ footer svg{height:22px;width:auto;display:block;color:var(--ink);margin-bottom:1
 
 <section id="products"><div class="w">
   <p class="k">제품</p>
-  <h2 class="rv">세 가지 서비스를 만들고 있습니다.</h2>
+  <h2 class="rv">세 가지 제품을 만들고 있습니다.</h2>
   <div class="tiles blk stg">
     <article class="tile">
-      <div class="art"><svg id="artA" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+      <div class="art"><img src="product-pyeonan.jpg" alt="편안 앱 재생 화면 시안: 료칸 창 너머 잔잔한 강" loading="lazy" width="1200" height="750"><span class="dev">개발 중 화면</span></div>
       <div class="tx"><h3>편안</h3><div class="en serif">Pyeon An</div>
-        <p>과민성 장 증후군(IBS)을 겪는 사람을 위한 장-뇌 자기관리 오디오 앱입니다. 그날의 증상과 원하는 장면에 맞춰 세션을 구성합니다.</p>
+        <p class="one">과민성 장 증후군(IBS)을 위한 6분 오디오 관리 앱</p>
+        <p class="who"><b>누구를 위해</b> 배가 자주 아프거나 설사·변비가 반복되는 IBS 진단자</p>
+        <ol class="steps"><li>오늘의 배 상태를 고릅니다</li><li>내 증상에 맞춰 조합된 6분 음성 세션을 듣습니다</li><li>듣기 전후 상태를 기록하면 다음 세션의 강도가 맞춰집니다</li></ol>
         <span class="chip">2027년 출시 준비 중</span></div>
     </article>
     <article class="tile">
-      <div class="art"><svg id="artB" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
-      <div class="tx"><h3>헤어 3D</h3><div class="en serif">Hair 3D</div>
-        <p>휴대폰 사진 몇 장으로 두피와 모발을 3D로 복원하고, 다시 찍을 때마다 변화를 같은 기준으로 비교하는 탈모 추적 서비스입니다.</p>
-        <span class="chip">2027년 웹 공개 목표</span></div>
+      <div class="art"><svg id="artB" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span class="dev">기술 개념도</span></div>
+      <div class="tx"><h3>헤어 3D 재구성</h3><div class="en serif">Hair 3D Reconstruction</div>
+        <p class="one">휴대폰 사진 몇 장으로 두피와 모발을 3D로 재구성하는 AI 기술을 개발합니다</p>
+        <p class="who"><b>누구를 위해</b> 탈모가 걱정되거나 관리 중인 사람, 변화를 객관적으로 보고 싶은 사람</p>
+        <ol class="steps"><li>휴대폰으로 머리 사진 몇 장을 찍습니다</li><li>AI가 두피와 모발을 3D로 재구성합니다</li><li>다시 찍을 때마다 같은 기준으로 변화를 비교합니다</li></ol>
+        <span class="chip">기술 개발 중 · 2027년 웹 공개 목표</span></div>
     </article>
     <article class="tile">
-      <div class="art"><svg id="artC" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+      <div class="art"><img src="product-selfcare.jpg" alt="자기개발 앱 시안: 창 너머 호숫가 별장" loading="lazy" width="1200" height="750"><span class="dev">개발 중 화면</span></div>
       <div class="tx"><h3>자기개발 앱</h3><div class="en serif">Self-care, a romance fantasy</div>
-        <p>로맨스판타지 컨셉의 자기개발·자기명상 앱입니다. 오늘의 나를 돌보는 작은 습관과 명상을 마치면 호숫가 별장에 이야기가 한 편씩 도착하고, 친구와 서로의 별장을 오갈 수 있습니다.</p>
+        <p class="one">로맨스판타지 이야기와 함께하는 습관·명상 앱</p>
+        <p class="who"><b>누구를 위해</b> 작은 습관을 꾸준히 이어 가고 싶은 10~20대</p>
+        <ol class="steps"><li>오늘 할 작은 루틴(호흡, 스트레칭, 독서 등)을 고릅니다</li><li>해낼 때마다 별장에 이야기가 한 편씩 도착합니다</li><li>30일 동안 캐릭터·반려동물과의 별장 생활이 쌓입니다</li></ol>
         <span class="chip">개발 중</span></div>
     </article>
-  </div>
-</div></section>
+  </div></section>
 
 <section id="ceo" class="alt"><div class="w">
   <div class="ceo">
@@ -355,10 +367,6 @@ const drawG=()=>{const W=st.clientWidth,H=st.clientHeight,h=H*.68,top=(H-h)/2,PH
 const ro=new ResizeObserver(drawG);ro.observe(st);
 
 let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
-let a='<rect width="400" height="250" fill="#e8ebff"/>';
-for(let k=0;k<6;k++){let d='M0 '+(60+k*30);for(let x=0;x<=400;x+=16)d+=` L${x} ${(60+k*30+Math.sin(x/40+k*.7)*(13-k)).toFixed(1)}`;a+=`<path d="${d}" fill="none" stroke="#2b3dff" stroke-opacity="${(.22+k*.12).toFixed(2)}" stroke-width="${k==2?3.5:1.8}"/>`;}
-a+='<circle cx="312" cy="62" r="26" fill="#2b3dff"/>';
-document.getElementById('artA').innerHTML=a;
 let b='<rect width="400" height="250" fill="#16161a"/>';
 const hx=200,hy=150,hr=105;
 for(let k=1;k<8;k++){b+=`<ellipse cx="${hx}" cy="${hy}" rx="${hr*k/8}" ry="${hr}" fill="none" stroke="#fff" stroke-opacity=".18"/>`;}
@@ -366,16 +374,7 @@ for(let k=1;k<8;k++){const y=hy-hr+k*hr*2/8,w=Math.sqrt(Math.max(0,1-((y-hy)/hr)
 b+=`<ellipse cx="${hx}" cy="${hy}" rx="${hr}" ry="${hr}" fill="none" stroke="#fff" stroke-opacity=".35"/>`;
 for(let i=0;i<160;i++){const t=rnd()*Math.PI*2,r=Math.sqrt(rnd())*hr*.95,x=hx+Math.cos(t)*r,y=hy+Math.sin(t)*r*.95;if(y<hy-5)b+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.6" fill="${rnd()<.35?'#5a6cff':'#b9c0ff'}"/>`;}
 document.getElementById('artB').innerHTML=b;
-/* 자기개발 앱: 아치 창 너머 호숫가 별장 */
-let c='<defs><linearGradient id="skyC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d9de"/><stop offset="1" stop-color="#fbeee6"/></linearGradient><linearGradient id="lakeC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc6dc"/><stop offset="1" stop-color="#6f9fc0"/></linearGradient></defs>';
-c+='<rect width="400" height="250" fill="url(#skyC)"/>';
-c+='<path d="M0 150 C60 112 110 128 160 116 C220 100 270 126 320 110 C360 98 385 108 400 104 V170 H0Z" fill="#a9c4a0"/><path d="M0 162 C80 140 150 150 220 140 C290 130 350 146 400 138 V172 H0Z" fill="#86ad84"/>';
-c+='<rect y="168" width="400" height="82" fill="url(#lakeC)"/>';
-for(let i=0;i<14;i++){const y=178+i*5,x=(i*53)%360;c+=`<line x1="${x}" y1="${y}" x2="${x+40}" y2="${y}" stroke="#fff" stroke-opacity=".35"/>`;}
-c+='<g><rect x="176" y="128" width="48" height="40" fill="#fffaf3"/><path d="M170 130 L200 106 L230 130Z" fill="#c9536a"/><rect x="226" y="140" width="30" height="28" fill="#fffaf3"/><path d="M222 142 L241 126 L260 142Z" fill="#c9536a"/><rect x="190" y="142" width="8" height="11" fill="#e8b4a0"/><rect x="204" y="142" width="8" height="11" fill="#e8b4a0"/><rect x="236" y="150" width="7" height="10" fill="#e8b4a0"/></g>';
-c+='<g fill="#fff" fill-opacity=".9">';for(let i=0;i<12;i++){const x=40+((i*67)%330),y=20+((i*37)%80),r=.8+(i%3)*.6;c+=`<circle cx="${x}" cy="${y}" r="${r}"/>`;}c+='</g>';
-c+='<path d="M0 0 H400 V250 H352 V92 A152 152 0 0 0 48 92 V250 H0Z" fill="#7a2e3b"/><path d="M48 250 V92 A152 152 0 0 1 352 92 V250" fill="none" stroke="#d9b26a" stroke-width="3"/><line x1="200" y1="-60" x2="200" y2="250" stroke="#7a2e3b" stroke-width="6"/><line x1="48" y1="150" x2="352" y2="150" stroke="#7a2e3b" stroke-width="5"/>';
-document.getElementById('artC').innerHTML=c;
+
 
 const bar=document.getElementById('bar'),nav=document.getElementById('nav'),menu=document.getElementById('menu');
 const links=[...nav.querySelectorAll('a')],secs=links.map(l=>document.querySelector(l.getAttribute('href')));
