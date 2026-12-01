@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Optimal Meds · 주식회사 옵티멀메즈">
+<meta property="og:description" content="의과대학에서 시작한 디지털 헬스케어 회사">
+<title>Optimal Meds | 주식회사 옵티멀메즈</title>
+<meta name="description" content="주식회사 옵티멀메즈 — 의과대학에서 시작한 디지털 헬스케어 소프트웨어 회사">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion — 회사 소개, 애플 제품 페이지처럼 넓고 조용하게
+   IDEA 소속사 사이트의 메뉴→섹션 스크롤 + 애플 HIG의 타일·반투명 메뉴바
+   PICTURE 첫 화면 가운데 ΦM 심볼과 황금비 작도선
+   COLOUR 흰 바탕 #fff, 잉크 #1d1d1f, 타일 #f5f5f7, 코발트 #2b3dff 하나
+   TYPE 한글·본문 시스템 산세리프(애플 SD 고딕 → Noto Sans KR), 영문 장식은 Newsreader
+   LAYOUT 메뉴바 → 가운데 정렬 히어로 → 섹션마다 제목 위·내용 아래(나란히 배치로 인한 겹침 없음) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#1d1d1f,#f5f5f7);--sub:light-dark(#6e6e73,#a1a1a6);--tile:light-dark(#f5f5f7,#1c1c1e);--line:light-dark(#d2d2d7,#38383a);--acc:light-dark(#2b3dff,#5a6cff);--bar:light-dark(rgba(255,255,255,.72),rgba(22,22,23,.72))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.w{max-width:1080px;margin:0 auto;padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
+.serif{font-family:Newsreader,Georgia,serif;font-weight:300;letter-spacing:0}
+
+/* 메뉴바: 반투명 + 블러, 아래 경계는 스크롤 후에만 */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bar);z-index:20}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);transition:box-shadow .3s}
+.bar.edge{box-shadow:0 1px 0 var(--line)}
+.progress{display:none;position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+.bar .w{display:flex;align-items:center;justify-content:space-between;height:52px;gap:20px}
+.brand{display:block;color:var(--ink)}
+.brand svg{height:34px;width:auto;display:block}
+.bar nav{display:flex;gap:28px}
+.bar nav a{font-size:14px;color:var(--sub);padding:14px 0;transition:color .2s}
+.bar nav a:hover,.bar nav a.on{color:var(--ink)}
+.menu{display:none;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;padding:14px 0;cursor:pointer}
+
+/* 히어로 */
+.hero{text-align:center;padding-block:clamp(72px,11vw,140px) clamp(40px,6vw,72px)}
+.hero h1{font-size:clamp(40px,6.4vw,80px);line-height:1.05;letter-spacing:-.03em;font-weight:700;margin:0}
+.hero p{font-size:clamp(19px,2vw,24px);line-height:1.4;color:var(--sub);margin:20px auto 0;max-width:30em}
+.cta{display:inline-flex;gap:14px;margin-top:32px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-block;padding:12px 22px;border-radius:980px;font-size:17px;background:var(--acc);color:#fff;transition:transform .1s ease-out}
+.btn.ghost{background:none;color:var(--acc);padding-inline:6px}
+.btn:active{transform:scale(.97)}
+.stage{margin:clamp(48px,7vw,88px) auto 0;max-width:880px;background:#0b0b0c;border-radius:28px;overflow:hidden;color:#fff;--acc:#5a6cff}
+.stage .orbit{position:absolute;left:0;top:0;width:100%;height:calc(100% + 80px)}
+.stage .art{position:relative;aspect-ratio:16/9}
+.stage .guides{position:absolute;inset:0;width:100%;height:100%}
+.stage .sym{position:absolute;left:50%;top:50%;height:68%;transform:translate(-50%,-50%)}
+.stage .sym svg{height:100%;width:auto;display:block}
+.stage figcaption{position:relative;padding:28px 24px 20px;margin-top:-28px;font-size:14px;color:#a1a1a6;text-align:center;background:linear-gradient(rgba(11,11,12,0),#0b0b0c 45%)}
+
+/* 섹션 공통: 제목 위, 설명 아래 */
+section{padding-block:clamp(72px,10vw,128px)}
+.alt{background:var(--tile)}
+.k{font-size:17px;font-weight:600;color:var(--acc);margin:0 0 10px}
+h2{font-size:clamp(34px,4.6vw,56px);line-height:1.07;letter-spacing:-.025em;font-weight:700;margin:0;max-width:16em}
+.intro{font-size:clamp(19px,1.8vw,21px);color:var(--sub);margin:18px 0 0;max-width:34em}
+.blk{margin-top:clamp(40px,5vw,64px)}
+
+/* 회사 개요: 애플 사양표처럼 */
+.spec{margin:clamp(40px,5vw,64px) 0 0;border-top:1px solid var(--line)}
+.spec div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.spec dt{color:var(--sub)}
+.spec dd{margin:0}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.vals div{background:var(--bg);border-radius:20px;padding:28px}
+.alt .vals div{background:var(--bg)}
+.vals h3{font-size:21px;margin:0 0 8px;letter-spacing:-.015em}
+.vals p{margin:0;color:var(--sub);font-size:16px}
+
+/* 제품 타일 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tile h3{font-size:clamp(26px,2.4vw,32px)}
+.tile{background:var(--tile);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.tile .art{aspect-ratio:16/10;position:relative;overflow:hidden}
+.tile .art svg{position:absolute;inset:0;width:100%;height:100%}
+.tile .tx{padding:28px 32px 36px}
+.tile h3{font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.15}
+.tile .en{color:var(--sub);font-size:19px;margin:2px 0 14px}
+.tile p{margin:0 0 18px;color:var(--sub)}
+.chip{display:inline-block;font-size:14px;font-weight:600;color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);padding:6px 12px;border-radius:980px}
+
+/* 대표 인사말 */
+.ceo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center}
+.ceo-ph{margin:0;border-radius:28px;overflow:hidden;background:#eceef2;aspect-ratio:4/5}
+.ceo-ph img{width:100%;height:100%;object-fit:cover;display:block}
+img.av{object-fit:cover;background:#e5e5ea;padding:0}
+.quote{font-size:clamp(26px,3vw,40px);line-height:1.22;letter-spacing:-.025em;font-weight:700;margin:0}
+.letter{color:var(--sub);margin-top:28px;max-width:34em}
+.letter p{margin:0 0 16px;break-inside:avoid}
+.sign{margin-top:24px;display:flex;align-items:center;gap:14px}
+.sign b{display:block}
+.sign div span{color:var(--sub);font-size:15px}
+.bio{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line);max-width:34em}
+.bio li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bio li span{color:var(--sub);font-variant-numeric:tabular-nums}
+
+/* 임원진: 애플 연락처식 이니셜 원 */
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.person{display:flex;flex-direction:column;gap:14px;align-items:flex-start;background:var(--tile);border-radius:20px;padding:24px;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;transition:transform .1s ease-out,background-color .2s}
+.person:hover{background:color-mix(in srgb,var(--tile) 88%,var(--ink))}
+.person:active{transform:scale(.97)}
+.person:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.person .more{margin-top:auto;font-size:15px;color:var(--acc)}
+dialog.sheet{border:0;padding:0;border-radius:24px;width:min(520px,calc(100vw - 32px));max-height:min(82vh,720px);background:var(--bg);color:var(--ink);box-shadow:0 24px 64px rgba(0,0,0,.28)}
+dialog.sheet::backdrop{background:rgba(0,0,0,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+dialog.sheet[open]{animation:sheetIn .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(28px) scale(.98)}}
+.sheet .in{padding:28px 28px 32px;position:relative}
+.sheet .x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--tile);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.sheet .who{display:flex;gap:16px;align-items:center;padding-right:48px}
+.sheet .av{width:72px;height:72px;font-size:24px}
+.sheet h3{font-size:28px;letter-spacing:-.02em;margin:0;line-height:1.15}
+.sheet .t{color:var(--acc);font-weight:600;font-size:16px}
+.sheet h4{font-size:15px;color:var(--sub);font-weight:500;margin:28px 0 8px}
+.sheet .role{font-size:19px;margin:0}
+.sheet ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sheet li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet li span{color:var(--sub);white-space:nowrap}
+.sheet .empty{color:var(--sub);margin:0;padding:14px 0;border-top:1px solid var(--line)}
+.alt .person{background:var(--bg)}
+.av{width:60px;height:60px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:600;font-size:20px;color:#fff;background:linear-gradient(180deg,#a5a5ab,#86868b)}
+.av.lead{background:linear-gradient(180deg,#5a6cff,#2b3dff)}
+.person b{display:block;font-size:19px}
+.person .t{font-size:15px;color:var(--acc);font-weight:600}
+.person .d{font-size:15px;color:var(--sub)}
+.sub2{font-size:21px;font-weight:700;margin:56px 0 16px}
+
+/* 연락처 */
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:20px}
+.contact .addr{grid-column:1/-1}
+.nw{white-space:nowrap}
+.contact div{background:var(--bg);border-radius:20px;padding:24px}
+.contact dt{font-size:15px;color:var(--sub)}
+.contact dd{margin:6px 0 0;font-size:19px;font-weight:600}
+.contact .mail{overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--sub);margin-top:16px}
+footer{font-size:13px;line-height:1.7;color:var(--sub);padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer svg{height:22px;width:auto;display:block;color:var(--ink);margin-bottom:10px}
+
+/* 스크롤 연동: Chrome 공식 view()/scroll() 패턴. 미지원 브라우저·동작 줄이기에서는 정지 상태로 다 보임 */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .progress{display:block;animation:prog linear both;animation-timeline:scroll(root)}
+    @keyframes prog{to{transform:scaleX(1)}}
+    .hero h1,.hero>p,.cta{animation:out linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+    @keyframes out{to{opacity:0;transform:translateY(-48px) scale(.97)}}
+    .stage{animation:zoom linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+    @keyframes zoom{from{transform:scale(.86);border-radius:56px}to{transform:none;border-radius:28px}}
+    .stage .sym{animation:grow linear both;animation-timeline:view();animation-range:cover 10% cover 60%}
+    @keyframes grow{from{transform:translate(-50%,-50%) scale(1.12)}to{transform:translate(-50%,-50%) scale(1)}}
+    .orbit .sr{animation:sr linear both;animation-timeline:scroll(root)}
+    .orbit .sr.rev{animation-name:srr}
+    @keyframes sr{to{transform:rotate(240deg)}}
+    @keyframes srr{to{transform:rotate(-240deg)}}
+    .rv{animation:rv cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 5% cover 28%}
+    @keyframes rv{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+    .stg>*{animation:rv cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 24%}
+    .stg>*:nth-child(4n+2){animation-range:entry 8% cover 30%}
+    .stg>*:nth-child(4n+3){animation-range:entry 16% cover 36%}
+    .stg>*:nth-child(4n+4){animation-range:entry 24% cover 42%}
+    .ceo-ph img{animation:zin linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+    @keyframes zin{from{transform:scale(1.14)}to{transform:scale(1)}}
+    .tile .art svg{animation:par linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    @keyframes par{from{transform:translateY(-7%) scale(1.16)}to{transform:translateY(7%) scale(1.16)}}
+    .quote{background:linear-gradient(90deg,var(--ink) 0 50%,color-mix(in srgb,var(--ink) 20%,transparent) 50% 100%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fill linear both;animation-timeline:view();animation-range:entry 60% cover 55%}
+    @keyframes fill{to{background-position:0 0}}
+    .orbit .spin{animation:spin linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  }
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+@media(max-width:860px){.tiles,.vals,.contact,.ceo{grid-template-columns:1fr}.contact dd{font-size:17px}.ceo-ph{max-width:440px}.people{grid-template-columns:repeat(2,minmax(0,1fr))}.spec div{grid-template-columns:1fr;gap:2px}}
+@media(max-width:700px){
+  .bar nav{display:none;position:absolute;top:52px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);padding:8px max(5vw,20px) 20px;box-shadow:0 1px 0 var(--line)}
+  .bar nav.open{display:flex}
+  .bar nav a{font-size:19px;color:var(--ink);padding:12px 0}
+  .menu{display:block}
+  .stage{border-radius:22px}
+  .stage .art{aspect-ratio:1/1}
+}
+</style>
+</head>
+<body>
+<header class="bar" id="bar"><div class="progress" aria-hidden="true"></div><div class="w">
+  <a class="brand" href="#top" aria-label="Optimal Meds 처음으로"><svg viewBox="-98.16 -24.00 838.99 348.00" role="img" aria-label="Optimal Meds"><g fill="currentColor"><path d="M-34.000 0.000h68.000v3.200h-68.000ZM-34.000 296.800h68.000v3.200h-68.000ZM-8.500 0.000h17.000v300.000h-17.000Z"/><path fill-rule="evenodd" d="M-74.164 150.000a74.164 92.705 0 1 0 148.328 0a74.164 92.705 0 1 0 -148.328 0ZM-61.164 150.000a61.164 90.105 0 1 0 122.328 0a61.164 90.105 0 1 0 -122.328 0Z"/></g><path fill="var(--acc)" d="M7.500 3.200L11.500 3.200L51.078 185.410L47.078 185.410ZM43.078 185.410L119.200 3.200L135.200 3.200L59.078 185.410ZM132.000 0.000h3.200v300.000h-3.200ZM108.000 0.000h51.200v3.200h-51.200ZM110.000 296.800h47.200v3.200h-47.200Z"/><line x1="190" y1="10" x2="190" y2="290" stroke="currentColor" stroke-opacity=".5" stroke-width="1.4"/><path fill="currentColor" d="M280.625 23.75Q291.5 23.75 300.6875 27.65Q309.875 31.549999999999997 316.7 38.6375Q323.525 45.72500000000001 327.275 55.362500000000004Q331.025 65.0 331.025 76.55000000000001Q331.025 88.1 327.3875 97.775Q323.75 107.45 317.1125 114.575Q310.475 121.7 301.475 125.6Q292.475 129.5 281.75 129.5Q270.875 129.5 261.6875 125.6Q252.5 121.7 245.675 114.61250000000001Q238.85 107.525 235.0625 97.85000000000001Q231.275 88.17500000000001 231.275 76.7Q231.275 65.15 234.95 55.475Q238.625 45.8 245.2625 38.675Q251.9 31.549999999999997 260.9 27.65Q269.9 23.75 280.625 23.75ZM281.75 125.525Q294.35 125.525 303.35 119.48750000000001Q312.35 113.45 317.1125 102.7625Q321.875 92.075 321.875 78.05000000000001Q321.875 62.22500000000001 316.55 50.97500000000001Q311.225 39.72500000000001 301.925 33.72500000000001Q292.625 27.72500000000001 280.55 27.72500000000001Q267.95 27.72500000000001 258.9875 33.72500000000001Q250.025 39.72500000000001 245.22500000000002 50.45Q240.425 61.175 240.425 75.2Q240.425 90.95 245.75 102.2Q251.075 113.45 260.4125 119.48750000000001Q269.75 125.525 281.75 125.525ZM403.85 93.875Q403.85 79.85 397.175 72.2375Q390.5 64.625 379.175 64.625Q375.125 64.625 371.225 65.525Q367.325 66.42500000000001 363.125 68.41250000000001Q358.925 70.4 354.2 73.775L353.825 71.0Q359.6 67.1 363.8375 64.625Q368.075 62.150000000000006 371.3375 60.7625Q374.6 59.375 377.26250000000005 58.85Q379.925 58.325 382.40000000000003 58.325Q392.075 58.325 398.75 62.2625Q405.425 66.2 408.9125 73.475Q412.4 80.75 412.4 90.875Q412.4 103.25 407.29999999999995 111.875Q402.2 120.5 393.9875 125.0Q385.77500000000003 129.5 376.40000000000003 129.5Q371.90000000000003 129.5 367.70000000000005 128.6375Q363.5 127.775 359.82500000000005 126.0875Q356.15000000000003 124.4 353.15000000000003 121.85H358.475V160.55L370.85 162.8V164.6H339.425V162.8L350.675 160.55V68.075Q349.7 67.625 348.0125 67.1Q346.325 66.575 344.0375 65.9Q341.75 65.225 338.975 64.4V62.900000000000006L357.125 58.025000000000006H357.95L358.475 69.05000000000001V111.2Q358.475 115.175 360.8375 118.51249999999999Q363.2 121.85 367.475 123.8Q371.75 125.75 377.375 125.75Q385.77500000000003 125.75 391.70000000000005 121.85Q397.625 117.95 400.7375 110.825Q403.85 103.7 403.85 93.875ZM437.075 111.35Q437.075 116.9 440.11249999999995 119.7875Q443.15 122.675 449.375 122.675Q452.375 122.675 455.7125 122.15Q459.05 121.625 463.25 120.5V122.525Q458.0 125.3 454.775 126.6875Q451.55 128.075 449.2625 128.52499999999998Q446.97499999999997 128.975 444.34999999999997 128.975Q440.22499999999997 128.975 436.775 127.32499999999999Q433.325 125.675 431.2625 122.1875Q429.2 118.7 429.2 113.45V66.80000000000001L420.575 62.375V61.47500000000001Q422.15 60.5 423.61249999999995 59.6Q425.075 58.7 426.5 57.800000000000004Q427.925 56.900000000000006 429.3875 55.962500000000006Q430.84999999999997 55.025000000000006 432.4625 53.975Q434.075 52.925 436.025 51.72500000000001H437.075V62.22500000000001ZM433.4 65.075V59.825H461.15L460.09999999999997 65.075ZM480.35 34.325Q477.125 34.325 475.13750000000005 32.1875Q473.15000000000003 30.049999999999997 473.15000000000003 27.125Q473.15000000000003 24.200000000000003 475.13750000000005 22.137500000000003Q477.125 20.075000000000003 480.35 20.075000000000003Q483.65000000000003 20.075000000000003 485.6 22.137500000000003Q487.55 24.200000000000003 487.55 27.125Q487.55 30.049999999999997 485.6 32.1875Q483.65000000000003 34.325 480.35 34.325ZM485.52500000000003 58.025000000000006 485.075 66.95V123.875L496.40000000000003 126.2V128.0H466.02500000000003V126.2L477.27500000000003 123.875V67.85Q476.45 67.475 474.5375 66.8375Q472.625 66.2 470.26250000000005 65.45Q467.90000000000003 64.7 465.575 64.025V62.375L484.77500000000003 58.025000000000006ZM520.25 70.85V123.875L531.35 126.2V128.0H501.125V126.2L512.45 123.875V68.075Q511.25 67.55000000000001 508.54999999999995 66.72500000000001Q505.84999999999997 65.9 500.75 64.4V62.900000000000006L518.9 58.025000000000006H519.725ZM562.775 78.275V123.875L573.8 126.2V128.0H543.8V126.2L554.9 123.875V81.42500000000001Q554.9 75.5 553.3625 71.975Q551.825 68.45 548.45 66.875Q545.075 65.30000000000001 539.525 65.30000000000001Q534.725 65.30000000000001 529.2125000000001 67.10000000000001Q523.7 68.9 519.275 72.65L517.7 71.15Q522.35 67.17500000000001 525.9875 64.66250000000001Q529.625 62.150000000000006 532.7375 60.7625Q535.85 59.375 538.7 58.85Q541.55 58.325 544.625 58.325Q551.225 58.325 555.2 60.612500000000004Q559.175 62.900000000000006 560.9749999999999 67.325Q562.775 71.75 562.775 78.275ZM605.225 79.85V123.875L616.55 126.2V128.0H586.325V126.2L597.425 123.875V81.875Q597.425 75.575 595.8499999999999 72.0125Q594.275 68.45 590.8625 66.875Q587.45 65.30000000000001 581.9 65.30000000000001Q577.025 65.30000000000001 571.4749999999999 67.1375Q565.925 68.975 561.5 72.725L559.85 71.225Q564.5 67.25 568.175 64.7Q571.85 62.150000000000006 574.9625000000001 60.7625Q578.075 59.375 581.0 58.85Q583.925 58.325 586.925 58.325Q596.825 58.325 601.0250000000001 63.4625Q605.225 68.6 605.225 79.85ZM665.75 84.875 666.125 87.95Q654.725 91.17500000000001 647.9000000000001 93.95Q641.075 96.725 637.55 99.38749999999999Q634.025 102.05 632.8625 104.9Q631.7 107.75 631.7 111.2Q631.7 117.125 635.3375000000001 120.425Q638.975 123.725 644.975 123.725Q649.7 123.725 653.6375 121.475Q657.575 119.225 659.9375 115.55Q662.3000000000001 111.875 662.3000000000001 107.525V78.2Q662.3000000000001 71.225 658.85 67.2875Q655.4 63.35000000000001 647.45 63.35000000000001Q644.075 63.35000000000001 640.2875 64.25Q636.5 65.15 632.075 67.17500000000001L636.4250000000001 64.4Q636.0500000000001 66.80000000000001 635.6375 68.86250000000001Q635.225 70.92500000000001 634.7 72.42500000000001Q634.1750000000001 73.92500000000001 633.4250000000001 74.67500000000001Q632.6 75.65 631.1 76.1375Q629.6 76.625 628.1 76.625Q626.15 76.625 625.025 75.7625Q623.9 74.9 623.9 73.475Q623.9 71.225 626.4875 68.675Q629.075 66.125 633.125 63.875Q637.1750000000001 61.625 641.825 60.237500000000004Q646.475 58.85000000000001 650.6750000000001 58.85000000000001Q657.95 58.85000000000001 662.225 61.025000000000006Q666.5 63.2 668.3 67.2875Q670.1 71.375 670.1 77.0V115.85Q670.1 118.775 670.9625000000001 120.5375Q671.825 122.3 673.325 123.0875Q674.825 123.875 676.85 123.875Q678.95 123.875 680.9000000000001 123.2375Q682.85 122.6 685.25 121.025V122.975Q682.1 126.35 679.0625 127.77499999999999Q676.025 129.2 672.8000000000001 129.2Q668.975 129.2 666.575 127.69999999999999Q664.1750000000001 126.2 663.1625 122.525Q662.15 118.85 662.3000000000001 112.475L662.75 112.25Q661.25 117.875 658.2125000000001 121.7Q655.1750000000001 125.525 651.0500000000001 127.5125Q646.9250000000001 129.5 642.125 129.5Q633.875 129.5 628.6625 125.1875Q623.45 120.875 623.45 112.55Q623.45 108.425 624.9875 105.01249999999999Q626.525 101.6 630.875 98.45Q635.225 95.30000000000001 643.5875000000001 92.0Q651.95 88.7 665.75 84.875ZM704.45 123.875 715.7 126.2V128.0H685.325V126.2L696.575 123.875V30.35000000000001Q695.6 29.825000000000003 693.7625 29.075000000000003Q691.9250000000001 28.325000000000003 689.375 27.462500000000006Q686.825 26.60000000000001 683.9000000000001 25.625V24.424999999999997L703.85 19.924999999999997H704.6L704.45 29.75ZM349.7 277.35 362.525 280.125V282.0H328.25V280.125L341.15 277.35L334.775 185.4L335.825 185.625L293.3 283.5H291.05L249.275 186.15L250.25 185.925L244.1 277.35L257.15 280.125V282.0H226.925V280.125L239.825 277.35L246.5 184.5L233.075 181.125V179.25H255.35L295.4 273.0H293.525L334.4 179.25H356.825V181.2L342.8 183.9ZM398.45000000000005 212.325Q406.175 212.325 411.5 215.7Q416.82500000000005 219.075 419.71250000000003 225.075Q422.6 231.075 423.125 239.025H373.925V235.95L417.57500000000005 234.6L414.57500000000005 237.45Q413.975 230.55 411.8 225.78750000000002Q409.625 221.025 405.8375 218.5125Q402.05 216.0 396.65000000000003 216.0Q389.75 216.0 384.875 219.45Q380.0 222.9 377.45000000000005 229.3875Q374.90000000000003 235.875 374.90000000000003 245.175Q374.90000000000003 255.3 378.23750000000007 262.38750000000005Q381.57500000000005 269.475 387.6875 273.1875Q393.8 276.9 402.35 276.9Q406.1 276.9 409.475 276.0Q412.85 275.1 416.225 273.07500000000005Q419.6 271.05 423.125 267.675L424.40000000000003 269.025Q419.90000000000003 274.2 415.8125 277.3875Q411.725 280.575 407.45000000000005 282.0375Q403.175 283.5 398.07500000000005 283.5Q388.85 283.5 381.83750000000003 279.3Q374.82500000000005 275.1 370.92500000000007 267.3375Q367.02500000000003 259.575 367.02500000000003 248.85Q367.02500000000003 238.875 370.77500000000003 230.55Q374.52500000000003 222.225 381.57500000000005 217.27499999999998Q388.625 212.325 398.45000000000005 212.325ZM486.875 228.225Q486.875 223.2 481.8125 219.6375Q476.75000000000006 216.075 468.8 216.075Q460.175 216.075 454.13750000000005 219.975Q448.1 223.875 444.95000000000005 231.075Q441.8 238.275 441.8 248.025Q441.8 257.175 444.76250000000005 263.70000000000005Q447.725 270.225 453.27500000000003 273.7125Q458.82500000000005 277.2 466.55 277.2Q472.55 277.2 478.58750000000003 275.025Q484.62500000000006 272.85 491.0 267.525L491.3 270.3Q485.45000000000005 274.5 481.32500000000005 277.125Q477.20000000000005 279.75 474.1625 281.1375Q471.12500000000006 282.525 468.65000000000003 283.0125Q466.175 283.5 463.55 283.5Q453.95000000000005 283.5 447.20000000000005 279.5625Q440.45000000000005 275.625 436.88750000000005 268.275Q433.32500000000005 260.925 433.32500000000005 250.65Q433.32500000000005 241.5 436.17500000000007 234.375Q439.02500000000003 227.25 444.1625 222.3375Q449.3 217.425 456.05 214.875Q462.8 212.325 470.6 212.325Q474.35 212.325 477.875 212.8125Q481.40000000000003 213.3 484.92500000000007 214.35000000000002Q488.45000000000005 215.4 492.125 217.275L486.875 220.875V183.825Q485.975 183.375 483.875 182.625Q481.77500000000003 181.875 479.30000000000007 181.0125Q476.82500000000005 180.15 474.65000000000003 179.47500000000002V178.275L494.75 173.925H495.5L494.675 183.075V274.8Q495.35 275.1 496.925 275.475Q498.5 275.85 500.4875 276.3Q502.475 276.75 504.3125 277.0875Q506.15000000000003 277.425 507.35 277.65V279.15L488.0 283.65H487.1L486.875 272.325ZM536.375 212.325Q540.875 212.325 544.4 213.225Q547.925 214.125 551.825 216.22500000000002L553.625 234.075H551.675L544.25 216.0L548.525 220.725Q545.225 217.875 542.3375000000001 216.75Q539.45 215.625 535.925 215.625Q528.65 215.625 524.9375 218.9625Q521.225 222.3 521.225 227.7Q521.225 231.525 523.0625 234.1125Q524.9 236.7 528.575 238.6875Q532.25 240.675 537.5 242.7Q541.55 244.2 544.8125 246.0Q548.075 247.8 550.4375 250.125Q552.8 252.45 554.075 255.6375Q555.35 258.825 555.35 263.1Q555.35 269.175 552.2375 273.75Q549.125 278.325 543.725 280.9125Q538.325 283.5 531.5 283.5Q526.7 283.5 522.725 282.75Q518.75 282.0 515.375 280.425L512.375 261.15H514.4L522.95 280.575L518.0 276.6Q519.95 277.8 521.975 278.6625Q524.0 279.525 526.325 279.9Q528.65 280.275 531.2 280.275Q539.15 280.275 543.875 276.2625Q548.6 272.25 548.6 265.35Q548.6 262.05 547.4000000000001 259.6875Q546.2 257.325 543.9125 255.5625Q541.625 253.8 538.4375 252.3Q535.25 250.8 531.35 249.225Q526.175 247.125 522.4625 244.6875Q518.75 242.25 516.8 238.8Q514.85 235.35 514.85 230.325Q514.85 224.925 517.7375 220.875Q520.625 216.825 525.5375 214.575Q530.45 212.325 536.375 212.325Z"/></svg></a>
+  <nav id="nav">
+    <a href="#company">회사 소개</a>
+    <a href="#products">제품</a>
+    <a href="#ceo">대표 인사말</a>
+    <a href="#leadership">임원진</a>
+    <a href="#contact">문의</a>
+  </nav>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">메뉴</button>
+</div></header>
+
+<main id="top">
+<div class="hero w">
+  <h1>한 사람에게 꼭 맞는<br>관리를 만듭니다.</h1>
+  <p>의과대학에서 시작한 디지털 헬스케어 회사, 주식회사 옵티멀메즈입니다.</p>
+  <div class="cta"><a class="btn" href="#products">제품 보기</a><a class="btn ghost" href="#contact">문의하기 ›</a></div>
+  <figure class="stage" id="stage">
+    <div class="art" id="art"><svg class="orbit" id="orbit" aria-hidden="true"></svg><svg class="guides" id="guides" aria-hidden="true"></svg>
+    <div class="sym"><svg viewBox="-80.16 -6.00 246.16 312.00" role="img" aria-label="ΦM 심볼"><g fill="currentColor"><path d="M-34.000 0.000h68.000v3.200h-68.000ZM-34.000 296.800h68.000v3.200h-68.000ZM-8.500 0.000h17.000v300.000h-17.000Z"/><path fill-rule="evenodd" d="M-74.164 150.000a74.164 92.705 0 1 0 148.328 0a74.164 92.705 0 1 0 -148.328 0ZM-61.164 150.000a61.164 90.105 0 1 0 122.328 0a61.164 90.105 0 1 0 -122.328 0Z"/></g><path fill="var(--acc)" d="M7.500 3.200L11.500 3.200L51.078 185.410L47.078 185.410ZM43.078 185.410L119.200 3.200L135.200 3.200L59.078 185.410ZM132.000 0.000h3.200v300.000h-3.200ZM108.000 0.000h51.200v3.200h-51.200ZM110.000 296.800h47.200v3.200h-47.200Z"/></svg></div></div>
+    <figcaption>Φ는 황금비. 원의 높이와 M의 꼭짓점이 전체 높이의 1/φ에 놓입니다.</figcaption>
+  </figure>
+</div>
+
+<section id="company" class="alt"><div class="w">
+  <p class="k">회사 소개</p>
+  <h2 class="rv">진료실 밖의 시간을 돕습니다.</h2>
+  <p class="intro rv">의학 근거에서 출발해, 매일 쓰기 쉬운 앱과 AI로 옮깁니다.</p>
+  <div class="vals blk stg">
+    <div><h3>근거에서 출발합니다</h3><p>발표된 임상 연구와 진료 지침을 먼저 읽고, 그 위에서 기능을 설계합니다.</p></div>
+    <div><h3>사람마다 다르게</h3><p>같은 증상도 맞는 방법은 사람마다 다릅니다. 선택과 기록으로 각자에게 맞춥니다.</p></div>
+    <div><h3>매일 쓰이도록</h3><p>좋은 관리는 꾸준할 때 효과가 납니다. 짧고 쉽게, 다시 열고 싶게 만듭니다.</p></div>
+  </div>
+  <dl class="spec stg">
+    <div><dt>회사명</dt><dd>주식회사 옵티멀메즈 (Optimal Meds Inc.)</dd></div>
+    <div><dt>설립일</dt><dd>2026년 11월 25일</dd></div>
+    <div><dt>대표이사</dt><dd>권민영</dd></div>
+    <div><dt>본점</dt><dd>대구광역시 수성구 수성로 367-2, 4층 424호</dd></div>
+    <div><dt>업종</dt><dd>정보통신업 · 응용 소프트웨어 개발 및 공급업</dd></div>
+    <div><dt>사업 분야</dt><dd>건강관리 앱·플랫폼, 건강관리 디지털 콘텐츠, AI 기반 데이터 분석</dd></div>
+  </dl>
+</div></section>
+
+<section id="products"><div class="w">
+  <p class="k">제품</p>
+  <h2 class="rv">세 가지 서비스를 만들고 있습니다.</h2>
+  <div class="tiles blk stg">
+    <article class="tile">
+      <div class="art"><svg id="artA" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+      <div class="tx"><h3>편안</h3><div class="en serif">Pyeon An</div>
+        <p>과민성 장 증후군(IBS)을 겪는 사람을 위한 장-뇌 자기관리 오디오 앱입니다. 그날의 증상과 원하는 장면에 맞춰 세션을 구성합니다.</p>
+        <span class="chip">2027년 출시 준비 중</span></div>
+    </article>
+    <article class="tile">
+      <div class="art"><svg id="artB" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+      <div class="tx"><h3>헤어 3D</h3><div class="en serif">Hair 3D</div>
+        <p>휴대폰 사진 몇 장으로 두피와 모발을 3D로 복원하고, 다시 찍을 때마다 변화를 같은 기준으로 비교하는 탈모 추적 서비스입니다.</p>
+        <span class="chip">2027년 웹 공개 목표</span></div>
+    </article>
+    <article class="tile">
+      <div class="art"><svg id="artC" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+      <div class="tx"><h3>자기개발 앱</h3><div class="en serif">Self-care, a romance fantasy</div>
+        <p>로맨스판타지 컨셉의 자기개발·자기명상 앱입니다. 오늘의 나를 돌보는 작은 습관과 명상을 마치면 호숫가 별장에 이야기가 한 편씩 도착하고, 친구와 서로의 별장을 오갈 수 있습니다.</p>
+        <span class="chip">개발 중</span></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="ceo" class="alt"><div class="w">
+  <div class="ceo">
+  <figure class="ceo-ph rv"><img src="ceo.jpg" alt="대표이사 권민영" width="960" height="1200" loading="lazy"></figure>
+  <div>
+  <p class="k">대표 인사말</p>
+  <p class="quote rv">진료실에서 보내는 10분보다, 환자가 혼자 보내는 나머지 시간이 더 깁니다.</p>
+  <div class="letter rv">
+    <p>의과대학에서 공부하며 같은 질환이라도 사람마다 맞는 관리가 다르다는 것을 자주 봤습니다. 그런데 병원 밖의 시간에는 그 차이를 챙겨 줄 도구가 많지 않았습니다.</p>
+    <p>옵티멀메즈는 그 빈자리를 채우려고 만든 회사입니다. 논문과 지침에서 출발하고, 쓰는 사람의 기록으로 계속 고쳐 나가겠습니다. 한 사람에게 맞는 최적의 관리, 회사 이름에 담은 약속입니다.</p>
+  </div>
+  <div class="sign rv"><div><b>권민영</b><span>주식회사 옵티멀메즈 대표이사</span></div></div>
+  <ol class="bio rv" id="ceoHist" aria-label="대표 약력"></ol>
+  </div>
+  </div>
+</div></section>
+
+<section id="leadership"><div class="w">
+  <p class="k">임원진</p>
+  <h2 class="rv">함께 만드는 사람들</h2>
+  <p class="intro rv">등기 임원 다섯 명과 팀원 세 명입니다.</p>
+  <div class="people blk stg" id="exec"></div>
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetName"><div class="in" id="sheetIn"></div></dialog>
+</div></section>
+
+<section id="contact" class="alt"><div class="w">
+  <p class="k">문의</p>
+  <h2 class="rv">제휴, 연구 협력, 투자 문의를 기다립니다.</h2>
+  <dl class="contact blk stg">
+    <div><dt>이메일</dt><dd class="mail"><a href="mailto:optimalmeds26@gmail.com">optimalmeds26@gmail.com</a></dd></div>
+    <div class="addr"><dt>주소</dt><dd><span class="nw">대구광역시 수성구 수성로 367-2,</span> <span class="nw">4층 424호 (수성동1가)</span></dd></div>
+    <div><dt>사업자등록번호</dt><dd>461-88-03705</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <div><svg viewBox="-98.16 -24.00 838.99 348.00" role="img" aria-label="Optimal Meds"><g fill="currentColor"><path d="M-34.000 0.000h68.000v3.200h-68.000ZM-34.000 296.800h68.000v3.200h-68.000ZM-8.500 0.000h17.000v300.000h-17.000Z"/><path fill-rule="evenodd" d="M-74.164 150.000a74.164 92.705 0 1 0 148.328 0a74.164 92.705 0 1 0 -148.328 0ZM-61.164 150.000a61.164 90.105 0 1 0 122.328 0a61.164 90.105 0 1 0 -122.328 0Z"/></g><path fill="var(--acc)" d="M7.500 3.200L11.500 3.200L51.078 185.410L47.078 185.410ZM43.078 185.410L119.200 3.200L135.200 3.200L59.078 185.410ZM132.000 0.000h3.200v300.000h-3.200ZM108.000 0.000h51.200v3.200h-51.200ZM110.000 296.800h47.200v3.200h-47.200Z"/><line x1="190" y1="10" x2="190" y2="290" stroke="currentColor" stroke-opacity=".5" stroke-width="1.4"/><path fill="currentColor" d="M280.625 23.75Q291.5 23.75 300.6875 27.65Q309.875 31.549999999999997 316.7 38.6375Q323.525 45.72500000000001 327.275 55.362500000000004Q331.025 65.0 331.025 76.55000000000001Q331.025 88.1 327.3875 97.775Q323.75 107.45 317.1125 114.575Q310.475 121.7 301.475 125.6Q292.475 129.5 281.75 129.5Q270.875 129.5 261.6875 125.6Q252.5 121.7 245.675 114.61250000000001Q238.85 107.525 235.0625 97.85000000000001Q231.275 88.17500000000001 231.275 76.7Q231.275 65.15 234.95 55.475Q238.625 45.8 245.2625 38.675Q251.9 31.549999999999997 260.9 27.65Q269.9 23.75 280.625 23.75ZM281.75 125.525Q294.35 125.525 303.35 119.48750000000001Q312.35 113.45 317.1125 102.7625Q321.875 92.075 321.875 78.05000000000001Q321.875 62.22500000000001 316.55 50.97500000000001Q311.225 39.72500000000001 301.925 33.72500000000001Q292.625 27.72500000000001 280.55 27.72500000000001Q267.95 27.72500000000001 258.9875 33.72500000000001Q250.025 39.72500000000001 245.22500000000002 50.45Q240.425 61.175 240.425 75.2Q240.425 90.95 245.75 102.2Q251.075 113.45 260.4125 119.48750000000001Q269.75 125.525 281.75 125.525ZM403.85 93.875Q403.85 79.85 397.175 72.2375Q390.5 64.625 379.175 64.625Q375.125 64.625 371.225 65.525Q367.325 66.42500000000001 363.125 68.41250000000001Q358.925 70.4 354.2 73.775L353.825 71.0Q359.6 67.1 363.8375 64.625Q368.075 62.150000000000006 371.3375 60.7625Q374.6 59.375 377.26250000000005 58.85Q379.925 58.325 382.40000000000003 58.325Q392.075 58.325 398.75 62.2625Q405.425 66.2 408.9125 73.475Q412.4 80.75 412.4 90.875Q412.4 103.25 407.29999999999995 111.875Q402.2 120.5 393.9875 125.0Q385.77500000000003 129.5 376.40000000000003 129.5Q371.90000000000003 129.5 367.70000000000005 128.6375Q363.5 127.775 359.82500000000005 126.0875Q356.15000000000003 124.4 353.15000000000003 121.85H358.475V160.55L370.85 162.8V164.6H339.425V162.8L350.675 160.55V68.075Q349.7 67.625 348.0125 67.1Q346.325 66.575 344.0375 65.9Q341.75 65.225 338.975 64.4V62.900000000000006L357.125 58.025000000000006H357.95L358.475 69.05000000000001V111.2Q358.475 115.175 360.8375 118.51249999999999Q363.2 121.85 367.475 123.8Q371.75 125.75 377.375 125.75Q385.77500000000003 125.75 391.70000000000005 121.85Q397.625 117.95 400.7375 110.825Q403.85 103.7 403.85 93.875ZM437.075 111.35Q437.075 116.9 440.11249999999995 119.7875Q443.15 122.675 449.375 122.675Q452.375 122.675 455.7125 122.15Q459.05 121.625 463.25 120.5V122.525Q458.0 125.3 454.775 126.6875Q451.55 128.075 449.2625 128.52499999999998Q446.97499999999997 128.975 444.34999999999997 128.975Q440.22499999999997 128.975 436.775 127.32499999999999Q433.325 125.675 431.2625 122.1875Q429.2 118.7 429.2 113.45V66.80000000000001L420.575 62.375V61.47500000000001Q422.15 60.5 423.61249999999995 59.6Q425.075 58.7 426.5 57.800000000000004Q427.925 56.900000000000006 429.3875 55.962500000000006Q430.84999999999997 55.025000000000006 432.4625 53.975Q434.075 52.925 436.025 51.72500000000001H437.075V62.22500000000001ZM433.4 65.075V59.825H461.15L460.09999999999997 65.075ZM480.35 34.325Q477.125 34.325 475.13750000000005 32.1875Q473.15000000000003 30.049999999999997 473.15000000000003 27.125Q473.15000000000003 24.200000000000003 475.13750000000005 22.137500000000003Q477.125 20.075000000000003 480.35 20.075000000000003Q483.65000000000003 20.075000000000003 485.6 22.137500000000003Q487.55 24.200000000000003 487.55 27.125Q487.55 30.049999999999997 485.6 32.1875Q483.65000000000003 34.325 480.35 34.325ZM485.52500000000003 58.025000000000006 485.075 66.95V123.875L496.40000000000003 126.2V128.0H466.02500000000003V126.2L477.27500000000003 123.875V67.85Q476.45 67.475 474.5375 66.8375Q472.625 66.2 470.26250000000005 65.45Q467.90000000000003 64.7 465.575 64.025V62.375L484.77500000000003 58.025000000000006ZM520.25 70.85V123.875L531.35 126.2V128.0H501.125V126.2L512.45 123.875V68.075Q511.25 67.55000000000001 508.54999999999995 66.72500000000001Q505.84999999999997 65.9 500.75 64.4V62.900000000000006L518.9 58.025000000000006H519.725ZM562.775 78.275V123.875L573.8 126.2V128.0H543.8V126.2L554.9 123.875V81.42500000000001Q554.9 75.5 553.3625 71.975Q551.825 68.45 548.45 66.875Q545.075 65.30000000000001 539.525 65.30000000000001Q534.725 65.30000000000001 529.2125000000001 67.10000000000001Q523.7 68.9 519.275 72.65L517.7 71.15Q522.35 67.17500000000001 525.9875 64.66250000000001Q529.625 62.150000000000006 532.7375 60.7625Q535.85 59.375 538.7 58.85Q541.55 58.325 544.625 58.325Q551.225 58.325 555.2 60.612500000000004Q559.175 62.900000000000006 560.9749999999999 67.325Q562.775 71.75 562.775 78.275ZM605.225 79.85V123.875L616.55 126.2V128.0H586.325V126.2L597.425 123.875V81.875Q597.425 75.575 595.8499999999999 72.0125Q594.275 68.45 590.8625 66.875Q587.45 65.30000000000001 581.9 65.30000000000001Q577.025 65.30000000000001 571.4749999999999 67.1375Q565.925 68.975 561.5 72.725L559.85 71.225Q564.5 67.25 568.175 64.7Q571.85 62.150000000000006 574.9625000000001 60.7625Q578.075 59.375 581.0 58.85Q583.925 58.325 586.925 58.325Q596.825 58.325 601.0250000000001 63.4625Q605.225 68.6 605.225 79.85ZM665.75 84.875 666.125 87.95Q654.725 91.17500000000001 647.9000000000001 93.95Q641.075 96.725 637.55 99.38749999999999Q634.025 102.05 632.8625 104.9Q631.7 107.75 631.7 111.2Q631.7 117.125 635.3375000000001 120.425Q638.975 123.725 644.975 123.725Q649.7 123.725 653.6375 121.475Q657.575 119.225 659.9375 115.55Q662.3000000000001 111.875 662.3000000000001 107.525V78.2Q662.3000000000001 71.225 658.85 67.2875Q655.4 63.35000000000001 647.45 63.35000000000001Q644.075 63.35000000000001 640.2875 64.25Q636.5 65.15 632.075 67.17500000000001L636.4250000000001 64.4Q636.0500000000001 66.80000000000001 635.6375 68.86250000000001Q635.225 70.92500000000001 634.7 72.42500000000001Q634.1750000000001 73.92500000000001 633.4250000000001 74.67500000000001Q632.6 75.65 631.1 76.1375Q629.6 76.625 628.1 76.625Q626.15 76.625 625.025 75.7625Q623.9 74.9 623.9 73.475Q623.9 71.225 626.4875 68.675Q629.075 66.125 633.125 63.875Q637.1750000000001 61.625 641.825 60.237500000000004Q646.475 58.85000000000001 650.6750000000001 58.85000000000001Q657.95 58.85000000000001 662.225 61.025000000000006Q666.5 63.2 668.3 67.2875Q670.1 71.375 670.1 77.0V115.85Q670.1 118.775 670.9625000000001 120.5375Q671.825 122.3 673.325 123.0875Q674.825 123.875 676.85 123.875Q678.95 123.875 680.9000000000001 123.2375Q682.85 122.6 685.25 121.025V122.975Q682.1 126.35 679.0625 127.77499999999999Q676.025 129.2 672.8000000000001 129.2Q668.975 129.2 666.575 127.69999999999999Q664.1750000000001 126.2 663.1625 122.525Q662.15 118.85 662.3000000000001 112.475L662.75 112.25Q661.25 117.875 658.2125000000001 121.7Q655.1750000000001 125.525 651.0500000000001 127.5125Q646.9250000000001 129.5 642.125 129.5Q633.875 129.5 628.6625 125.1875Q623.45 120.875 623.45 112.55Q623.45 108.425 624.9875 105.01249999999999Q626.525 101.6 630.875 98.45Q635.225 95.30000000000001 643.5875000000001 92.0Q651.95 88.7 665.75 84.875ZM704.45 123.875 715.7 126.2V128.0H685.325V126.2L696.575 123.875V30.35000000000001Q695.6 29.825000000000003 693.7625 29.075000000000003Q691.9250000000001 28.325000000000003 689.375 27.462500000000006Q686.825 26.60000000000001 683.9000000000001 25.625V24.424999999999997L703.85 19.924999999999997H704.6L704.45 29.75ZM349.7 277.35 362.525 280.125V282.0H328.25V280.125L341.15 277.35L334.775 185.4L335.825 185.625L293.3 283.5H291.05L249.275 186.15L250.25 185.925L244.1 277.35L257.15 280.125V282.0H226.925V280.125L239.825 277.35L246.5 184.5L233.075 181.125V179.25H255.35L295.4 273.0H293.525L334.4 179.25H356.825V181.2L342.8 183.9ZM398.45000000000005 212.325Q406.175 212.325 411.5 215.7Q416.82500000000005 219.075 419.71250000000003 225.075Q422.6 231.075 423.125 239.025H373.925V235.95L417.57500000000005 234.6L414.57500000000005 237.45Q413.975 230.55 411.8 225.78750000000002Q409.625 221.025 405.8375 218.5125Q402.05 216.0 396.65000000000003 216.0Q389.75 216.0 384.875 219.45Q380.0 222.9 377.45000000000005 229.3875Q374.90000000000003 235.875 374.90000000000003 245.175Q374.90000000000003 255.3 378.23750000000007 262.38750000000005Q381.57500000000005 269.475 387.6875 273.1875Q393.8 276.9 402.35 276.9Q406.1 276.9 409.475 276.0Q412.85 275.1 416.225 273.07500000000005Q419.6 271.05 423.125 267.675L424.40000000000003 269.025Q419.90000000000003 274.2 415.8125 277.3875Q411.725 280.575 407.45000000000005 282.0375Q403.175 283.5 398.07500000000005 283.5Q388.85 283.5 381.83750000000003 279.3Q374.82500000000005 275.1 370.92500000000007 267.3375Q367.02500000000003 259.575 367.02500000000003 248.85Q367.02500000000003 238.875 370.77500000000003 230.55Q374.52500000000003 222.225 381.57500000000005 217.27499999999998Q388.625 212.325 398.45000000000005 212.325ZM486.875 228.225Q486.875 223.2 481.8125 219.6375Q476.75000000000006 216.075 468.8 216.075Q460.175 216.075 454.13750000000005 219.975Q448.1 223.875 444.95000000000005 231.075Q441.8 238.275 441.8 248.025Q441.8 257.175 444.76250000000005 263.70000000000005Q447.725 270.225 453.27500000000003 273.7125Q458.82500000000005 277.2 466.55 277.2Q472.55 277.2 478.58750000000003 275.025Q484.62500000000006 272.85 491.0 267.525L491.3 270.3Q485.45000000000005 274.5 481.32500000000005 277.125Q477.20000000000005 279.75 474.1625 281.1375Q471.12500000000006 282.525 468.65000000000003 283.0125Q466.175 283.5 463.55 283.5Q453.95000000000005 283.5 447.20000000000005 279.5625Q440.45000000000005 275.625 436.88750000000005 268.275Q433.32500000000005 260.925 433.32500000000005 250.65Q433.32500000000005 241.5 436.17500000000007 234.375Q439.02500000000003 227.25 444.1625 222.3375Q449.3 217.425 456.05 214.875Q462.8 212.325 470.6 212.325Q474.35 212.325 477.875 212.8125Q481.40000000000003 213.3 484.92500000000007 214.35000000000002Q488.45000000000005 215.4 492.125 217.275L486.875 220.875V183.825Q485.975 183.375 483.875 182.625Q481.77500000000003 181.875 479.30000000000007 181.0125Q476.82500000000005 180.15 474.65000000000003 179.47500000000002V178.275L494.75 173.925H495.5L494.675 183.075V274.8Q495.35 275.1 496.925 275.475Q498.5 275.85 500.4875 276.3Q502.475 276.75 504.3125 277.0875Q506.15000000000003 277.425 507.35 277.65V279.15L488.0 283.65H487.1L486.875 272.325ZM536.375 212.325Q540.875 212.325 544.4 213.225Q547.925 214.125 551.825 216.22500000000002L553.625 234.075H551.675L544.25 216.0L548.525 220.725Q545.225 217.875 542.3375000000001 216.75Q539.45 215.625 535.925 215.625Q528.65 215.625 524.9375 218.9625Q521.225 222.3 521.225 227.7Q521.225 231.525 523.0625 234.1125Q524.9 236.7 528.575 238.6875Q532.25 240.675 537.5 242.7Q541.55 244.2 544.8125 246.0Q548.075 247.8 550.4375 250.125Q552.8 252.45 554.075 255.6375Q555.35 258.825 555.35 263.1Q555.35 269.175 552.2375 273.75Q549.125 278.325 543.725 280.9125Q538.325 283.5 531.5 283.5Q526.7 283.5 522.725 282.75Q518.75 282.0 515.375 280.425L512.375 261.15H514.4L522.95 280.575L518.0 276.6Q519.95 277.8 521.975 278.6625Q524.0 279.525 526.325 279.9Q528.65 280.275 531.2 280.275Q539.15 280.275 543.875 276.2625Q548.6 272.25 548.6 265.35Q548.6 262.05 547.4000000000001 259.6875Q546.2 257.325 543.9125 255.5625Q541.625 253.8 538.4375 252.3Q535.25 250.8 531.35 249.225Q526.175 247.125 522.4625 244.6875Q518.75 242.25 516.8 238.8Q514.85 235.35 514.85 230.325Q514.85 224.925 517.7375 220.875Q520.625 216.825 525.5375 214.575Q530.45 212.325 536.375 212.325Z"/></svg><span class="nw">주식회사 옵티멀메즈</span> · <span class="nw">대표이사 권민영</span> · <span class="nw">사업자등록번호 461-88-03705</span><br><span class="nw">대구광역시 수성구 수성로 367-2, 4층 424호(수성동1가)</span> · <span class="nw">optimalmeds26@gmail.com</span></div>
+  <div>© 2026 Optimal Meds Inc.</div>
+</div></footer>
+
+<script>
+{
+/* 구성원 이력: hist 에 ["연도", "내용"] 을 추가하면 카드를 눌렀을 때 창에 표시됩니다 */
+const PEOPLE=[
+  {n:"권민영",t:"대표이사",d:"회사 총괄",lead:1,img:"ceo-face.jpg",hist:[
+    ["2027.02","경북대학교 의과대학 졸업 (예정)"],
+    ["2026.11","주식회사 옵티멀메즈 설립, 대표이사"],
+    ["2026.09","경북대학교 의과대학 창업·AI 동아리 KAx 창립, 초대 회장"],
+    ["2026.08","스마트폰 삼킴음향 분석 기반 연하장애 선별 앱 개발 및 현장 실증 참여"],
+    ["2024.10","경북대학교 융합형 의과학자 학부과정 동계 연구인턴 수료"]]},
+  {n:"도성훈",t:"사내이사",d:"총괄 디렉팅",hist:[]},
+  {n:"배재섭",t:"사내이사",d:"개발 총괄, 헤어 3D",hist:[]},
+  {n:"정연수",t:"사내이사",d:"경영지원·행정",hist:[]},
+  {n:"윤채민",t:"감사",d:"감사",hist:[]},
+  {n:"박서정",t:"마케팅",d:"브랜드·마케팅",hist:[]},
+  {n:"소은",t:"개발",d:"편안 앱 개발",hist:[]},
+  {n:"이예빈",t:"개발",d:"앱 개발·데이터 분석",hist:[
+    ["2026.11","주식회사 옵티멀메즈 합류, 개발"],
+    ["2026.11","경북대학교 AI-enabled 해커톤 본선 진출·발표"],
+    ["2026.11","의대생 동료 연결 플랫폼 Me.p 기획·개발 총괄"],
+    ["2026.05","의사과학자 연구동아리 양성사업 L2L 연구동아리 참여"],
+    ["2026.03","경북대학교 의과대학 의예과 입학"]]}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ini=n=>esc(n.length>2?n.slice(1):n);
+const avatar=p=>p.img?`<img class="av" src="${esc(p.img)}" alt="">`:`<span class="av${p.lead?' lead':''}">${ini(p.n)}</span>`;
+const card=(p,i)=>`<button type="button" class="person" data-i="${i}" aria-haspopup="dialog">${avatar(p)}<div><b>${esc(p.n)}</b><div class="t">${esc(p.t)}</div><div class="d">${esc(p.d)}</div></div><span class="more">이력 보기 ›</span></button>`;
+document.getElementById('ceoHist').innerHTML=PEOPLE[0].hist.map(([y,s])=>`<li><span>${esc(y)}</span><div>${esc(s)}</div></li>`).join('');
+const ex=document.getElementById('exec');ex.innerHTML=PEOPLE.map(card).join('');
+const dlg=document.getElementById('sheet'),sin=document.getElementById('sheetIn');
+ex.addEventListener('click',e=>{const b=e.target.closest('.person');if(!b)return;const p=PEOPLE[+b.dataset.i];
+  const hist=p.hist.length?`<ol>${p.hist.map(([y,s])=>`<li><span>${esc(y)}</span><div>${esc(s)}</div></li>`).join('')}</ol>`:'<p class="empty">아직 등록된 이력이 없습니다.</p>';
+  sin.innerHTML=`<button type="button" class="x" aria-label="닫기">×</button><div class="who">${avatar(p)}<div><h3 id="sheetName">${esc(p.n)}</h3><div class="t">${esc(p.t)}</div></div></div><h4>맡은 일</h4><p class="role">${esc(p.d)}</p><h4>이력</h4>${hist}`;
+  try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close()});
+
+/* 황금비 작도선: 심볼 크기에 맞춰 그림 */
+const st=document.getElementById('art'),gd=document.getElementById('guides');
+const ob=document.getElementById('orbit');
+const drawG=()=>{const W=st.clientWidth,H=st.clientHeight,h=H*.68,top=(H-h)/2,PHI=1.618034;
+  {const cx=W/2,cy=H/2;let s2=11;const rn=()=>(s2=s2*16807%2147483647)/2147483647;let o='';
+   for(let i=0;i<8;i++){const r=h*.5+i*h*.16,da=(6+rn()*34).toFixed(0),ga=(5+rn()*26).toFixed(0),dur=70+i*22,acc=i===2;
+     o+=`<g class="sr${i%2?' rev':''}" style="transform-origin:${cx}px ${cy}px"><g class="spin" style="transform-origin:${cx}px ${cy}px;animation-duration:${dur}s;animation-direction:${i%2?'reverse':'normal'}"><circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="none" stroke="${acc?'var(--acc)':'#fff'}" stroke-opacity="${acc?.9:(.08+i*.012).toFixed(3)}" stroke-width="${acc?2:1}" stroke-dasharray="${da} ${ga}"/></g></g>`;}
+   let dots='';for(let i=0;i<70;i++){const a=rn()*6.283,r=h*.55+rn()*h*1.1;dots+=`<circle cx="${(cx+Math.cos(a)*r).toFixed(1)}" cy="${(cy+Math.sin(a)*r).toFixed(1)}" r="${(.8+rn()*1.6).toFixed(1)}" fill="#fff" fill-opacity="${(.12+rn()*.35).toFixed(2)}"/>`;}
+   o+=`<g class="sr" style="transform-origin:${cx}px ${cy}px">${dots}</g>`;
+   ob.setAttribute('viewBox',`0 0 ${W} ${H+80}`);ob.innerHTML=o;}
+  const y1=top,y2=top+h,yr1=top+h*(1-1/PHI)/2,yr2=top+h*(1+1/PHI)/2,yv=top+h/PHI;
+  const ln=(y,o,dash)=>`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="currentColor" stroke-opacity="${o}" stroke-width="1" ${dash?'stroke-dasharray="4 5"':''}/>`;
+  gd.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  gd.innerHTML=ln(y1,.12)+ln(y2,.12)+ln(yr1,.1,1)+ln(yr2,.1,1)+`<line x1="${W*.62}" y1="${yv}" x2="${W}" y2="${yv}" stroke="var(--acc)" stroke-opacity=".6" stroke-width="1" stroke-dasharray="4 5"/>`;};
+const ro=new ResizeObserver(drawG);ro.observe(st);
+
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+let a='<rect width="400" height="250" fill="#e8ebff"/>';
+for(let k=0;k<6;k++){let d='M0 '+(60+k*30);for(let x=0;x<=400;x+=16)d+=` L${x} ${(60+k*30+Math.sin(x/40+k*.7)*(13-k)).toFixed(1)}`;a+=`<path d="${d}" fill="none" stroke="#2b3dff" stroke-opacity="${(.22+k*.12).toFixed(2)}" stroke-width="${k==2?3.5:1.8}"/>`;}
+a+='<circle cx="312" cy="62" r="26" fill="#2b3dff"/>';
+document.getElementById('artA').innerHTML=a;
+let b='<rect width="400" height="250" fill="#16161a"/>';
+const hx=200,hy=150,hr=105;
+for(let k=1;k<8;k++){b+=`<ellipse cx="${hx}" cy="${hy}" rx="${hr*k/8}" ry="${hr}" fill="none" stroke="#fff" stroke-opacity=".18"/>`;}
+for(let k=1;k<8;k++){const y=hy-hr+k*hr*2/8,w=Math.sqrt(Math.max(0,1-((y-hy)/hr)**2))*hr;b+=`<line x1="${hx-w}" y1="${y}" x2="${hx+w}" y2="${y}" stroke="#fff" stroke-opacity=".18"/>`;}
+b+=`<ellipse cx="${hx}" cy="${hy}" rx="${hr}" ry="${hr}" fill="none" stroke="#fff" stroke-opacity=".35"/>`;
+for(let i=0;i<160;i++){const t=rnd()*Math.PI*2,r=Math.sqrt(rnd())*hr*.95,x=hx+Math.cos(t)*r,y=hy+Math.sin(t)*r*.95;if(y<hy-5)b+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.6" fill="${rnd()<.35?'#5a6cff':'#b9c0ff'}"/>`;}
+document.getElementById('artB').innerHTML=b;
+/* 자기개발 앱: 아치 창 너머 호숫가 별장 */
+let c='<defs><linearGradient id="skyC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d9de"/><stop offset="1" stop-color="#fbeee6"/></linearGradient><linearGradient id="lakeC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc6dc"/><stop offset="1" stop-color="#6f9fc0"/></linearGradient></defs>';
+c+='<rect width="400" height="250" fill="url(#skyC)"/>';
+c+='<path d="M0 150 C60 112 110 128 160 116 C220 100 270 126 320 110 C360 98 385 108 400 104 V170 H0Z" fill="#a9c4a0"/><path d="M0 162 C80 140 150 150 220 140 C290 130 350 146 400 138 V172 H0Z" fill="#86ad84"/>';
+c+='<rect y="168" width="400" height="82" fill="url(#lakeC)"/>';
+for(let i=0;i<14;i++){const y=178+i*5,x=(i*53)%360;c+=`<line x1="${x}" y1="${y}" x2="${x+40}" y2="${y}" stroke="#fff" stroke-opacity=".35"/>`;}
+c+='<g><rect x="176" y="128" width="48" height="40" fill="#fffaf3"/><path d="M170 130 L200 106 L230 130Z" fill="#c9536a"/><rect x="226" y="140" width="30" height="28" fill="#fffaf3"/><path d="M222 142 L241 126 L260 142Z" fill="#c9536a"/><rect x="190" y="142" width="8" height="11" fill="#e8b4a0"/><rect x="204" y="142" width="8" height="11" fill="#e8b4a0"/><rect x="236" y="150" width="7" height="10" fill="#e8b4a0"/></g>';
+c+='<g fill="#fff" fill-opacity=".9">';for(let i=0;i<12;i++){const x=40+((i*67)%330),y=20+((i*37)%80),r=.8+(i%3)*.6;c+=`<circle cx="${x}" cy="${y}" r="${r}"/>`;}c+='</g>';
+c+='<path d="M0 0 H400 V250 H352 V92 A152 152 0 0 0 48 92 V250 H0Z" fill="#7a2e3b"/><path d="M48 250 V92 A152 152 0 0 1 352 92 V250" fill="none" stroke="#d9b26a" stroke-width="3"/><line x1="200" y1="-60" x2="200" y2="250" stroke="#7a2e3b" stroke-width="6"/><line x1="48" y1="150" x2="352" y2="150" stroke="#7a2e3b" stroke-width="5"/>';
+document.getElementById('artC').innerHTML=c;
+
+const bar=document.getElementById('bar'),nav=document.getElementById('nav'),menu=document.getElementById('menu');
+const links=[...nav.querySelectorAll('a')],secs=links.map(l=>document.querySelector(l.getAttribute('href')));
+const onS=()=>{bar.classList.toggle('edge',window.scrollY>8);let c=-1;secs.forEach((e,i)=>{if(e&&e.getBoundingClientRect().top<=80)c=i});links.forEach((l,i)=>l.classList.toggle('on',i===c));};
+window.addEventListener('scroll',onS,{passive:true});onS();
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.textContent=o?'닫기':'메뉴';});
+links.forEach(l=>l.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='메뉴';}));
+}
+</script>
+</body>
+</html>
